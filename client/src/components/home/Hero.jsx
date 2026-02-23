@@ -1,179 +1,268 @@
 import React from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
+import logo from "../../assets/gemini.png"
 import Logo from "../Logo";
 
 const Hero = () => {
   const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = React.useState(false);
-
+  const logos = [
+    "https://saasly.prebuiltui.com/assets/companies-logo/instagram.svg",
+    "https://saasly.prebuiltui.com/assets/companies-logo/framer.svg",
+    "https://saasly.prebuiltui.com/assets/companies-logo/microsoft.svg",
+    "https://saasly.prebuiltui.com/assets/companies-logo/huawei.svg",
+    "https://saasly.prebuiltui.com/assets/companies-logo/walmart.svg",
+  ];
   return (
     <>
-      <div className="min-h-screen relative bg-[#f9fafb] font-outfit overflow-hidden pb-20">
-        {/* Modern Dot Grid Background */}
-        <div className="absolute inset-0 pointer-events-none opacity-[0.4]"
-          style={{ backgroundImage: 'radial-gradient(#e5e7eb 1.5px, transparent 1.5px)', backgroundSize: '24px 24px' }}>
-        </div>
+      <div className="min-h-screen pb-20">
+        {/* Navbar */}
+        <nav className="z-50 flex items-center justify-between w-full py-4 px-6 md:px-16 lg:px-24 xl:px-40 text-sm">
+          {/* <NavLink to="/" onClick={() => setOpen(false)}>
+            <p className="bg-gradient-to-r from-blue-600 to-cyan-400 bg-clip-text text-transparent text-3xl font-bold">
+              NoteGen AI
+            </p>
+          </NavLink> */}
+          -
+          <NavLink
+            to="/"
+            onClick={() => setOpen(false)}
+            className="flex items-center"
+          >
+            <Logo className="w-16 h-16" />
+            -
+            <p className="font-orbitron bg-gradient-to-r from-blue-600 to-cyan-400 bg-clip-text text-transparent text-3xl font-bold">
+              Chodyam.Ai
+            </p>
+          </NavLink>
 
-        {/* Global Nav - Simplified like the reference */}
-        <nav className="relative z-50 flex items-center justify-between py-6 px-6 md:px-16 lg:px-24">
-          <Link to="/" className="flex items-center gap-2 group">
-            <Logo className="w-8 h-8" />
-            <span className="text-xl font-black tracking-tight text-gray-900">Chodyam<span className="text-emerald-500">.Ai</span></span>
-          </Link>
-
-          <div className="hidden md:flex items-center gap-8 text-sm font-bold text-gray-500">
-            {["Features", "Solutions", "Resources", "Pricing"].map(item => (
-              <a key={item} href={`#${item.toLowerCase()}`} className="hover:text-gray-900 transition-colors">{item}</a>
-            ))}
-          </div>
-
-          <div className="flex items-center gap-4">
-            <Link to="/login?state=login" className="text-sm font-bold text-gray-600 hover:text-gray-900 px-4 py-2 transition-colors">Sign in</Link>
-            <Link to="/login?state=register" className="bg-white border border-gray-200 px-6 py-2.5 rounded-xl text-sm font-black shadow-sm hover:bg-gray-50 transition-all active:scale-95">
-              Get Started
-            </Link>
-            <button
-              onClick={() => setMenuOpen(!menuOpen)}
-              className="md:hidden p-2 text-gray-600"
+          <div className="hidden md:flex items-center gap-8 transition duration-500 text-slate-800">
+            <a href="#" className="hover:text-green-600 transition">
+              Home
+            </a>
+            <a href="#features" className="hover:text-green-600 transition">
+              Features
+            </a>
+            <a
+              href="#testimonials"
+              className="hover:text-green-600 transition"
             >
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+              Testimonials
+            </a>
+            <a href="#contact" className="hover:text-green-600 transition">
+              Contact
+            </a>
+            <button
+              onClick={() => navigate("/about")}
+              className="hover:text-green-600 transition"
+            >
+              About
             </button>
           </div>
+
+          <div className="flex gap-2">
+            <Link to='/login?state=register'
+              className="hidden md:block px-6 py-2 bg-green-500 hover:bg-green-700 active:scale-95 transition-all rounded-full text-white"
+            >
+              Get started
+            </Link>
+            <Link to='/login?state=login'
+              className="hidden md:block px-6 py-2 border active:scale-95 hover:bg-slate-50 transition-all rounded-full text-slate-700 hover:text-slate-900"
+            >
+              Login
+            </Link>
+          </div>
+
+          <button
+            onClick={() => setMenuOpen(true)}
+            className="md:hidden active:scale-90 transition"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="26"
+              height="26"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              className="lucide lucide-menu"
+            >
+              <path d="M4 5h16M4 12h16M4 19h16" />
+            </svg>
+          </button>
         </nav>
 
-        {/* Mobile menu overlay */}
-        {menuOpen && (
-          <div className="fixed inset-0 z-[60] bg-white flex flex-col p-10 gap-8 text-2xl font-black md:hidden animate-in slide-in-from-top duration-300">
-            <button onClick={() => setMenuOpen(false)} className="self-end text-gray-400">✕</button>
-            {["Features", "Solutions", "Resources", "Pricing"].map(item => (
-              <a key={item} href={`#${item.toLowerCase()}`} onClick={() => setMenuOpen(false)}>{item}</a>
-            ))}
-            <Link to="/login?state=register" className="mt-4 bg-emerald-600 text-white py-4 rounded-2xl text-center">Get Started</Link>
-          </div>
-        )}
+        {/* Mobile Menu */}
+        <div
+          className={`fixed inset-0 z-[100] bg-black/40 text-black backdrop-blur flex flex-col items-center justify-center text-lg gap-8 md:hidden transition-transform duration-300 ${menuOpen ? "translate-x-0" : "-translate-x-full"
+            }`}
+        >
+          <a href="#" className="text-white">
+            Home
+          </a>
+          <a href="#features" className="text-white">
+            Features
+          </a>
+          <a href="#testimonials" className="text-white">
+            Testimonials
+          </a>
+          <a href="#contact" className="text-white">
+            Contact
+          </a>
+          <button
+            onClick={() => setMenuOpen(false)}
+            className="active:ring-3 active:ring-white aspect-square size-10 p-1 items-center justify-center bg-green-600 hover:bg-green-700 transition text-white rounded-md flex"
+          >
+            X
+          </button>
+        </div>
 
-        {/* Main Hero Content */}
-        <div className="relative flex flex-col items-center justify-center pt-24 pb-12 px-6 text-center">
-          {/* Centered Floating Logo Icon */}
-          <div className="w-20 h-20 bg-white rounded-3xl shadow-2xl flex items-center justify-center mb-12 animate-float relative z-10 p-4 border border-gray-50">
-            <Logo className="w-full h-full" />
+        {/* Hero Section */}
+        <div className="relative flex flex-col items-center justify-center text-sm px-4 md:px-16 lg:px-24 xl:px-40 text-black">
+          <div className="absolute top-28 xl:top-10 -z-10 left-1/4 size-72 sm:size-96 xl:size-120 2xl:size-132 bg-green-300 blur-[100px] opacity-30"></div>
+
+          {/* Avatars + Stars */}
+          <div className="flex items-center mt-24">
+            <div className="flex -space-x-3 pr-3">
+              <img
+                src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=200"
+                alt="user3"
+                className="size-8 object-cover rounded-full border-2 border-white hover:-translate-y-0.5 transition z-[1]"
+              />
+              <img
+                src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?q=80&w=200"
+                alt="user1"
+                className="size-8 object-cover rounded-full border-2 border-white hover:-translate-y-0.5 transition z-2"
+              />
+              <img
+                src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=200"
+                alt="user2"
+                className="size-8 object-cover rounded-full border-2 border-white hover:-translate-y-0.5 transition z-[3]"
+              />
+              <img
+                src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=200"
+                alt="user3"
+                className="size-8 object-cover rounded-full border-2 border-white hover:-translate-y-0.5 transition z-[4]"
+              />
+              <img
+                src="https://randomuser.me/api/portraits/men/75.jpg"
+                alt="user5"
+                className="size-8 rounded-full border-2 border-white hover:-translate-y-0.5 transition z-[5]"
+              />
+            </div>
+
+            <div>
+              <div className="flex ">
+                {Array(5)
+                  .fill(0)
+                  .map((_, i) => (
+                    <svg
+                      key={i}
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="lucide lucide-star text-transparent fill-green-600"
+                      aria-hidden="true"
+                    >
+                      <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path>
+                    </svg>
+                  ))}
+              </div>
+              <p className="text-sm text-gray-700">Used by 10,000+ users</p>
+            </div>
           </div>
 
-          <h1 className="max-w-4xl text-5xl md:text-7xl lg:text-8xl font-black tracking-tight text-gray-900 leading-[1.05] animate-scale-in">
-            Study, plan, and <br className="hidden md:block" />
-            <span className="text-gray-400">ace your exams.</span>
+          {/* Headline + CTA */}
+          <h1 className="text-5xl md:text-6xl font-semibold max-w-5xl text-center mt-4 md:leading-[70px]">
+            Upload Syllabus. Get{" "}
+            <span className=" bg-gradient-to-r from-green-700 to-green-600 bg-clip-text text-transparent text-nowrap">
+              Notes{" "}
+            </span>{" "}
+            Instantly.
           </h1>
 
-          <p className="mt-10 text-lg md:text-xl text-gray-500 font-medium max-w-xl leading-relaxed">
-            Efficiently transform your syllabus into intelligence and boost your academic score instantly.
+          <p className="max-w-2xl text-center text-base my-7">
+            Upload your syllabus and let AI generate notes, summaries, and
+            questions.Everything is organized and easy to understand. Study
+            smarter with instant.
           </p>
 
-          <div className="mt-12 flex flex-col sm:flex-row gap-4 relative z-20">
-            <Link to="/login?state=register" className="px-10 py-5 bg-emerald-500 hover:bg-emerald-600 text-white rounded-2xl font-black text-lg shadow-xl shadow-emerald-500/20 transition-all hover:scale-105 active:scale-95">
-              Join Now for Free
+          {/* CTA Buttons */}
+          <div className="flex items-center gap-4 ">
+            <Link to='/login?state=register'
+              className="bg-green-500 hover:bg-green-600 text-white rounded-full px-9 h-12 m-1 ring-offset-2 ring-1 ring-green-400 flex items-center transition-colors"
+            >
+              Get started
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="lucide lucide-arrow-right ml-1 size-4"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
             </Link>
-            <button onClick={() => navigate("/demovideo")} className="px-10 py-5 bg-white border border-gray-100 text-gray-700 rounded-2xl font-black text-lg shadow-sm hover:bg-gray-50 transition-all hover:scale-105 active:scale-95">
-              Visual Demo
+            <button onClick={() => navigate("/demovideo")} className="flex items-center gap-2 border border-slate-400 hover:bg-green-50 transition rounded-full px-7 h-12 text-slate-700">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="lucide lucide-video size-5"
+                aria-hidden="true"
+              >
+                <path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"></path>
+                <rect x="2" y="6" width="14" height="12" rx="2"></rect>
+              </svg>
+              <span>Try demo</span>
             </button>
           </div>
 
-          {/* Floating Decorative Elements (Card Mockups) */}
-          {/* Top Left: Note Sticky */}
-          <div className="hidden lg:block absolute top-[10%] left-[10%] w-56 p-6 bg-[#FEF9C3] -rotate-2 shadow-2xl rounded-sm animate-float-slow">
-            <div className="size-2 bg-gray-300 rounded-full mb-4"></div>
-            <p className="text-left font-handwriting text-gray-700 text-sm leading-6">
-              Summarize the core concepts of Quantum Mechanics for the semester exam.
-            </p>
-          </div>
+          {/* <p className="py-6 text-slate-600 mt-14">
+            Trusting by leading brands, including
+          </p> */}
 
-          {/* Top Right: Reminders/Tasks */}
-          <div className="hidden xl:block absolute top-[12%] right-[10%] w-64 bg-white p-5 rounded-3xl shadow-2xl border border-gray-50 rotate-3 animate-float-reverse">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="size-8 bg-blue-50 rounded-lg flex items-center justify-center text-blue-500">⏰</div>
-              <span className="font-bold text-sm text-gray-900">Task Alert</span>
-            </div>
-            <div className="space-y-3">
-              <div className="p-3 bg-gray-50 rounded-xl flex items-center justify-between">
-                <span className="text-xs font-bold text-gray-600">History Notes</span>
-                <span className="text-[10px] bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded">Ready</span>
-              </div>
-              <div className="p-3 bg-gray-50 rounded-xl flex items-center justify-between opacity-50">
-                <span className="text-xs font-bold text-gray-600">Physics Q&A</span>
-                <span className="text-[10px] bg-gray-200 text-gray-500 px-2 py-0.5 rounded">Queued</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Bottom Left: Progress Card */}
-          <div className="hidden lg:block absolute bottom-[5%] left-[8%] w-72 bg-white p-6 rounded-[32px] shadow-2xl border border-gray-50 -rotate-3 animate-float-reverse">
-            <p className="text-left font-bold text-gray-900 mb-4">Academic Progress</p>
-            <div className="space-y-4">
-              <div>
-                <div className="flex justify-between text-[11px] font-bold text-gray-500 mb-2">
-                  <span>Course Prep</span>
-                  <span className="text-emerald-600">85%</span>
-                </div>
-                <div className="w-full h-2 bg-gray-100 rounded-full overflow-hidden">
-                  <div className="w-[85%] h-full bg-emerald-500 rounded-full"></div>
-                </div>
-              </div>
-              <div>
-                <div className="flex justify-between text-[11px] font-bold text-gray-500 mb-2">
-                  <span>Exam Ready</span>
-                  <span className="text-blue-600">62%</span>
-                </div>
-                <div className="w-full h-2 bg-gray-100 rounded-full overflow-hidden">
-                  <div className="w-[62%] h-full bg-blue-500 rounded-full"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Bottom Right: Integrations/Logo Stack */}
-          <div className="hidden xl:block absolute bottom-[8%] right-[8%] w-64 bg-white p-6 rounded-[32px] shadow-2xl border border-gray-50 rotate-2 animate-float">
-            <p className="text-left font-bold text-gray-900 mb-6 text-sm">200+ Syllabus Formats</p>
-            <div className="grid grid-cols-3 gap-3">
-              {['📄', '📚', '📑', '🖋️', '🔍', '⚙️'].map((emoji, i) => (
-                <div key={i} className="aspect-square bg-gray-50 rounded-2xl flex items-center justify-center text-xl shadow-inner border border-gray-100/50">
-                  {emoji}
-                </div>
-              ))}
-            </div>
-          </div>
+          {/* <div
+            className="flex flex-wrap justify-between max-sm:justify-center gap-6 max-w-3xl w-full mx-auto py-4"
+            id="logo-container"
+          >
+            {logos.map((logo, index) => (
+              <img
+                key={index}
+                src={logo}
+                alt="logo"
+                className="h-6 w-auto max-w-xs"
+              />
+            ))}
+          </div> */}
         </div>
       </div>
-
       <style>
         {`
-          @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Gochi+Hand&display=swap');
+                    @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
 
-          .font-outfit { font-family: 'Outfit', sans-serif; }
-          .font-handwriting { font-family: 'Gochi Hand', cursive; }
-
-          @keyframes float {
-            0%, 100% { transform: translateY(0) rotate(0); }
-            50% { transform: translateY(-20px) rotate(1deg); }
-          }
-          .animate-float { animation: float 6s ease-in-out infinite; }
-
-          @keyframes float-slow {
-            0%, 100% { transform: translateY(0) rotate(-2deg); }
-            50% { transform: translateY(-15px) rotate(-1deg); }
-          }
-          .animate-float-slow { animation: float-slow 8s ease-in-out infinite; }
-
-          @keyframes float-reverse {
-            0%, 100% { transform: translateY(0) rotate(3deg); }
-            50% { transform: translateY(-25px) rotate(2deg); }
-          }
-          .animate-float-reverse { animation: float-reverse 7s ease-in-out infinite; }
-
-          @keyframes scale-in {
-            from { transform: scale(0.95); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
-          }
-          .animate-scale-in { animation: scale-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-        `}
+                    * {
+                        font-family: 'Poppins', sans-serif;
+                    }
+                `}
       </style>
     </>
   );
